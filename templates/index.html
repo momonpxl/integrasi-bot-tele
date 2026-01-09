@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Owner Chat Panel - Telegram Bot</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar untuk list chat -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <h2><i class="fas fa-comments"></i> Chat Panel</h2>
+                <div class="stats">
+                    <span id="onlineStatus" class="status-indicator">
+                        <i class="fas fa-circle"></i> Online
+                    </span>
+                </div>
+            </div>
+            
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Cari user...">
+                <i class="fas fa-search"></i>
+            </div>
+            
+            <div class="chats-list" id="chatsList">
+                <!-- Daftar chat akan dimuat di sini -->
+                <div class="loading">
+                    <i class="fas fa-spinner fa-spin"></i> Memuat chat...
+                </div>
+            </div>
+            
+            <div class="sidebar-footer">
+                <div class="stats-info">
+                    <div class="stat-item">
+                        <i class="fas fa-users"></i>
+                        <span id="totalUsers">0</span> Users
+                    </div>
+                    <div class="stat-item">
+                        <i class="fas fa-envelope"></i>
+                        <span id="unreadCount">0</span> Unread
+                    </div>
+                </div>
+                <button id="refreshBtn" class="refresh-btn">
+                    <i class="fas fa-sync-alt"></i> Refresh
+                </button>
+            </div>
+        </div>
+        
+        <!-- Area chat utama -->
+        <div class="main-content">
+            <div class="chat-header" id="chatHeader">
+                <div class="empty-chat">
+                    <i class="fas fa-comment-slash"></i>
+                    <h3>Pilih chat untuk memulai percakapan</h3>
+                    <p>Pilih user dari sidebar untuk melihat dan membalas pesan</p>
+                </div>
+            </div>
+            
+            <div class="chat-messages" id="chatMessages">
+                <!-- Pesan akan ditampilkan di sini -->
+                <div class="empty-message">
+                    <p>Belum ada pesan</p>
+                </div>
+            </div>
+            
+            <div class="chat-input-area" id="chatInputArea" style="display: none;">
+                <div class="input-container">
+                    <input type="text" id="messageInput" placeholder="Ketik pesan Anda...">
+                    <button id="sendButton">
+                        <i class="fas fa-paper-plane"></i> Kirim
+                    </button>
+                </div>
+                <div class="input-info">
+                    <span>Tekan Enter untuk mengirim</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- User info panel -->
+        <div class="user-panel">
+            <div class="user-header">
+                <h3><i class="fas fa-user"></i> Info User</h3>
+            </div>
+            
+            <div class="user-details" id="userDetails">
+                <div class="empty-user">
+                    <i class="fas fa-user-circle"></i>
+                    <p>Pilih user untuk melihat informasi</p>
+                </div>
+            </div>
+            
+            <div class="quick-actions">
+                <h4><i class="fas fa-bolt"></i> Quick Actions</h4>
+                <button id="markReadBtn" class="action-btn" disabled>
+                    <i class="fas fa-check-double"></i> Tandai dibaca
+                </button>
+                <button id="clearChatBtn" class="action-btn" disabled>
+                    <i class="fas fa-trash"></i> Hapus chat
+                </button>
+                <button id="notifyUserBtn" class="action-btn" disabled>
+                    <i class="fas fa-bell"></i> Notifikasi
+                </button>
+            </div>
+            
+            <div class="bot-info">
+                <h4><i class="fas fa-robot"></i> Bot Info</h4>
+                <div class="info-item">
+                    <span>Status:</span>
+                    <span class="bot-status">Aktif</span>
+                </div>
+                <div class="info-item">
+                    <span>Webhook:</span>
+                    <span class="webhook-status">Terhubung</span>
+                </div>
+                <div class="bot-commands">
+                    <h5>Commands:</h5>
+                    <code>/start</code> - Mulai chat<br>
+                    <code>/setowner</code> - Set sebagai owner
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Notification -->
+    <div id="notification" class="notification"></div>
+    
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
